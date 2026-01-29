@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Side Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form {
+            background: #fff;
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .success {
+            border: 2px solid green;
+        }
+
+        .error-border {
+            border: 2px solid red;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<form id="registerForm" novalidate>
+    <h2>Register</h2>
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="text" id="email">
+        <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword">
+        <div class="error" id="confirmPasswordError"></div>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    const form = document.getElementById("registerForm");
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    function showError(input, message, errorId) {
+        input.classList.add("error-border");
+        input.classList.remove("success");
+        document.getElementById(errorId).innerText = message;
+    }
+
+    function showSuccess(input, errorId) {
+        input.classList.remove("error-border");
+        input.classList.add("success");
+        document.getElementById(errorId).innerText = "";
+    }
+
+    function validateName() {
+        if (nameInput.value.trim() === "") {
+            showError(nameInput, "Name is required", "nameError");
+            return false;
+        }
+        showSuccess(nameInput, "nameError");
+        return true;
+    }
+
+    function validateEmail() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value)) {
+            showError(emailInput, "Enter a valid email", "emailError");
+            return false;
+        }
+        showSuccess(emailInput, "emailError");
+        return true;
+    }
+
+    function validatePassword() {
+        if (passwordInput.value.length < 6) {
+            showError(passwordInput, "Password must be at least 6 characters", "passwordError");
+            return false;
+        }
+        showSuccess(passwordInput, "passwordError");
+        return true;
+    }
+
+    function validateConfirmPassword() {
+        if (passwordInput.value !== confirmPasswordInput.value) {
+            showError(confirmPasswordInput, "Passwords do not match", "confirmPasswordError");
+            return false;
+        }
+        showSuccess(confirmPasswordInput, "confirmPasswordError");
+        return true;
+    }
+
+    nameInput.addEventListener("keyup", validateName);
+    emailInput.addEventListener("keyup", validateEmail);
+    passwordInput.addEventListener("keyup", validatePassword);
+    confirmPasswordInput.addEventListener("keyup", validateConfirmPassword);
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const isValid =
+            validateName() &
+            validateEmail() &
+            validatePassword() &
+            validateConfirmPassword();
+
+        if (isValid) {
+            alert("Form submitted successfully!");
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+</html>
